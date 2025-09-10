@@ -105,6 +105,12 @@
 			"style": {
 				"navigationBarTitleText": "作者"
 			}
+		},
+		{
+			"path": "pages/community/index",
+			"style": {
+				"navigationBarTitleText": ""
+			}
 		}
 	],
 	"globalStyle": {
@@ -129,6 +135,11 @@
 				"pagePath": "pages/bookstore/index",
 				"iconPath": "static/tabs/bookstore_default.png",
 				"selectedIconPath": "static/tabs/bookstore_selected.png"
+			}, {
+				"text": "社区",
+				"pagePath": "pages/community/index",
+				"iconPath": "static/tabs/community_default.png",
+				"selectedIconPath": "static/tabs/community_selected.png"
 			},
 			{
 				"text": "分类",
