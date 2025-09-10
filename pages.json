@@ -1,0 +1,153 @@
+{
+	// 组件自动引入规则
+	"easycom": {
+		// 是否开启自动扫描
+		"autoscan": true,
+		// 以正则方式自定义组件匹配规则
+		"custom": {
+			// uni-ui 规则如下配置
+			"^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+			// 加载src/components下的组件
+			"^Zf(.*)": "@/components/Zf$1.vue"
+		}
+	},
+	"pages": [
+		// pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+		{
+			"path": "pages/login/index",
+			"style": {
+				"navigationBarTitleText": "登录"
+			}
+		},
+		{
+			"path": "pages/login/forget-password",
+			"style": {
+				"navigationBarTitleText": "忘记密码"
+			}
+		},
+		{
+			"path": "pages/bookstore/index",
+			"style": {
+				"navigationBarTitleText": "书城"
+			}
+		},
+		{
+			"path": "pages/my/index",
+			"style": {
+				"navigationBarTitleText": "我的"
+			}
+		},
+		{
+			"path": "pages/my/setting/index",
+			"style": {
+				"navigationBarTitleText": "设置"
+			}
+		},
+		{
+			"path": "pages/category/index",
+			"style": {
+				"navigationBarTitleText": "分类"
+			}
+		},
+		{
+			"path": "pages/bookshelf/index",
+			"style": {
+				"navigationBarTitleText": "书架",
+				"app-plus": {
+					"scrollIndicator": "none"
+				}
+			}
+		},
+		{
+			"path": "pages/rank/index",
+			"style": {
+				"navigationBarTitleText": "排行榜"
+			}
+		},
+		{
+			"path": "pages/search/index",
+			"style": {
+				"navigationBarTitleText": "搜索"
+			}
+		},
+		{
+			"path": "pages/category/categorySearch",
+			"style": {
+				"navigationBarTitleText": "类型搜索"
+			}
+		},
+		{
+			"path": "pages/book/index",
+			"style": {
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/book/chapter",
+			"style": {
+				"navigationBarTitleText": "章节阅读"
+			}
+		},
+		{
+			"path": "pages/review/index",
+			"style": {
+				"navigationBarTitleText": "书评"
+			}
+		},
+		{
+			"path": "pages/my/info/index",
+			"style": {
+				"navigationBarTitleText": "个人信息"
+			}
+		},
+		{
+			"path": "pages/author/index",
+			"style": {
+				"navigationBarTitleText": "作者"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "weapp-tailwindcss",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	// 设置 TabBar，小程序底部导航栏的样式
+	"tabBar": {
+		// 设置tab栏文字的默认颜色
+		"color": "#838383",
+		// 设置tab栏文字的选中颜色
+		"selectedColor": "#daa359",
+		// 设置tab栏的背景颜色
+		"backgroundColor": "#ffffff",
+		// 设置tab栏上边框的颜色
+		"borderStyle": "white",
+		// 定义tab栏列表项，每个对象代表一个tab页
+		"list": [{
+				"text": "书城",
+				"pagePath": "pages/bookstore/index",
+				"iconPath": "static/tabs/bookstore_default.png",
+				"selectedIconPath": "static/tabs/bookstore_selected.png"
+			},
+			{
+				"text": "分类",
+				"pagePath": "pages/category/index",
+				"iconPath": "static/tabs/category_default.png",
+				"selectedIconPath": "static/tabs/category_selected.png"
+			},
+			{
+				"text": "书架",
+				"pagePath": "pages/bookshelf/index",
+				"iconPath": "static/tabs/bookshelf_default.png",
+				"selectedIconPath": "static/tabs/bookshelf_selected.png"
+			},
+			{
+				"text": "我的",
+				"pagePath": "pages/my/index",
+				"iconPath": "static/tabs/user_default.png",
+				"selectedIconPath": "static/tabs/user_selected.png"
+			}
+		]
+	}
+}
