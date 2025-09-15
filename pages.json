@@ -109,7 +109,8 @@
 		{
 			"path": "pages/community/index",
 			"style": {
-				"navigationBarTitleText": ""
+				// "navigationBarTitleText": "社区"
+				"navigationStyle": "custom"
 			}
 		}
 	],
