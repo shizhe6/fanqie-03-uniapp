@@ -1,36 +1,4 @@
 /** 通用分页结果类型 */
-/** 小说数据模型接口 */
-export type NovelItem = {
-	id : number
-	bookName : string
-	author : string
-	bookImage : string
-	category : string
-	tags : string[]
-	reviews : string[]
-	likes : number
-	comments : number
-	likedFlag : boolean
-	commentedFlag : boolean
-	sharedFlag : boolean
-	savedFlag : boolean
-}
-
-/** 评论数据模型接口 */
-export type CommentItem = {
-	id : number
-	userId : number
-	userName : string
-	userAvatar : string
-	content : string
-	time : string
-	likes : number
-	dislikes : number
-	likedFlag : boolean
-	dislikedFlag : boolean
-	location? : string
-}
-
 export type PageResult<T> = {
 	/** 列表数据 */
 	records : T[]

@@ -43,9 +43,7 @@
 	import { onLoad } from '@dcloudio/uni-app'
 	import { ref } from 'vue'
 
-	// 推荐列表
-	const bookData = ref<BookItem[]>([])
-	/**
+/**
 	 * 页面加载完成后加载数据
 	 */
 	onLoad(() => {
@@ -61,7 +59,9 @@
 		current: 1,
 		size: 8
 	}
-
+	// 推荐列表
+	const bookData = ref<BookItem[]>([])
+	
 	/**  分类搜索查询书籍列表
 	 * 分页加载数据
 	 * @returns  void

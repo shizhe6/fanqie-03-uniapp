@@ -100,13 +100,15 @@
 	<uni-popup ref="inputDialogRef" type="dialog">
 		<uni-popup-dialog ref="ratingDialogRef" mode="input" title="评分与评论" value="" placeholder="请输入评论内容"
 			@confirm="handleDialogInputConfirm">
-			<view class="flex flex-col w-screen">
+			<view class="comment-popup">
 				<view class="star-rating">
 					<view class="star-icon" v-for="(star, index) in 5" :key="index" @click="handleSetScore(index + 1)"
 						:class="{ 'active': score > index }">{{ score > index ? '★' : '☆' }}</view>
 				</view>
-				<uni-easyinput prefixIcon="chatboxes" placeholder="请输入评论" v-model="searchKeyword" class="w-full"
-					@clear="handleClear"></uni-easyinput>
+				<view class="comment-description">
+					<uni-easyinput prefixIcon="chatboxes" placeholder="请输入评论" v-model="searchKeyword" class="w-full"
+						maxlength="-1" type="textarea" @clear="handleClear"></uni-easyinput>
+				</view>
 			</view>
 		</uni-popup-dialog>
 	</uni-popup>
@@ -274,7 +276,6 @@
 		await addCommentAPI({
 			bookId: currentBookId.value,
 			commentContent: searchKeyword.value,
-			wordCount: searchKeyword.value.length,
 			score: score.value * 2,
 		}).then((res) => {
 			uni.showToast({
@@ -719,5 +720,17 @@
 		background-color: #e5e5e5;
 		height: 40vh;
 		z-index: 10;
+	}
+
+	.comment-popup {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: 300px;
+	}
+
+	.comment-description {
+		width: 100%;
+		height: 250px;
 	}
 </style>

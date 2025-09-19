@@ -1,5 +1,5 @@
 import { CommonResult, PageParams, PageResult } from '../types/global'
-import { ReviewItem, SearchParam } from '../types/review'
+import { ReplyItem, ReviewItem, SearchParam } from '../types/review'
 import { http } from '@/utils/http'
 
 /**
@@ -9,52 +9,20 @@ import { http } from '@/utils/http'
  */
 export const addCommentAPI = (data : ReviewItem) => {
 	return http<CommonResult>({
-		url: '/fanqie/userComments/addComment',
+		url: '/fanqie/novelReviews/addComment',
 		method: 'POST',
 		data
 	})
 }
-
-
 /**
  * 校验是否已经评论过
  * 
  */
 export const checkCommentedAPI = (data : { bookId : number }) => {
 	return http<CommonResult>({
-		url: '/fanqie/userComments/checkCommented',
+		url: '/fanqie/novelReviews/checkCommented',
 		method: 'GET',
 		data
-	})
-}
-
-/**
- * 点赞书评
- * @param id 书评id
- * @returns 响应数据
- */
-export const likeReviewAPI = (id : number) => {
-	return http<CommonResult>({
-		url: '/fanqie/userComments/likeReview',
-		method: 'GET',
-		data: {
-			id
-		}
-	})
-}
-
-/**
- * 取消点赞
- * @param id 书评id
- * @returns 响应数据
- */
-export const unLikeReviewAPI = (id : number) => {
-	return http<CommonResult>({
-		url: '/fanqie/userComments/unLikeReview',
-		method: 'GET',
-		data: {
-			id
-		}
 	})
 }
 
@@ -70,13 +38,73 @@ export const pageReviewsAPI = (
 	pageParams : PageParams,
 ) => {
 	return http<PageResult<ReviewItem[]>>({
-		url: '/fanqie/userComments/pageReviews',
+		url: '/fanqie/novelReviews/pageReviews',
 		method: 'GET',
 		data: {
 			current: pageParams.current,
-			size: pageParams.size,
-			bookId: param.bookId,
+			size: pageParams.size
 		}
 	})
 
 };
+/**
+ *  分页查询书评列表
+ * @param bookId 图书id
+ * @param pageParams 分页参数
+ * @returns 书评列表
+ */
+export const pageRepliesAPI = (
+	param : SearchParam,
+	pageParams : PageParams,) => {
+	return http<PageResult<ReviewItem[]>>({
+		url: '/fanqie/commentReplies/pageReplies',
+		method: 'GET',
+		data: {
+			current: pageParams.current,
+			size: pageParams.size,
+			reviewId: param.reviewId,
+			parentId: param.parentId
+		}
+	})
+
+};
+
+/**
+ * 新增书评评论
+ * @param data 书评评论数据
+ * @returns 响应数据
+ */
+export const postCommentAPI = (data : ReplyItem) => {
+	return http<CommonResult>({
+		url: '/fanqie/commentReplies/postComment',
+		method: 'POST',
+		data
+	})
+}
+
+
+/**
+ * 点赞书评
+ * @param data 评论
+ * @returns 响应数据
+ */
+export const likeReplyAPI = (data : ReplyItem) => {
+	return http<CommonResult>({
+		url: '/fanqie/commentReplies/likeReply',
+		method: 'POST',
+		data
+	})
+}
+
+/**
+ * 取消点赞
+ * @param  data 评论
+ * @returns 响应数据
+ */
+export const unLikeReplyAPI = (data : ReplyItem) => {
+	return http<CommonResult>({
+		url: '/fanqie/commentReplies/unLikeReply',
+		method: 'POST',
+		data
+	})
+}

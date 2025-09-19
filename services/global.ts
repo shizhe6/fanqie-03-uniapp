@@ -21,7 +21,7 @@ export const commonPageQueryData = async <T, V>(
 		return uni.showToast({ icon: 'none', title: '没有更多数据~' })
 	}
 
-	isLoadingRef.value = true
+	// isLoadingRef.value = true
 	// 调用分页查询API
 	const response = await api(queryParams.value, pageParams)
 
@@ -29,7 +29,7 @@ export const commonPageQueryData = async <T, V>(
 	dataRef.value.push(...response.data.records)
 
 	// 处理分页逻辑
-	isLoadingRef.value = false
+	// isLoadingRef.value = false
 	if (pageParams.current < response.data.pages) {
 		pageParams.current++
 	} else {

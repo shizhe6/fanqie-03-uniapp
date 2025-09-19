@@ -68,7 +68,7 @@
 	// 导入依赖
 	import { getBookInfoByIdAPI } from '@/services/book'
 	import { commonPageQueryData } from '@/services/global'
-	import { likeReviewAPI, pageReviewsAPI, unLikeReviewAPI } from '@/services/review'
+	import { pageReviewsAPI } from '@/services/review'
 	import { BookItem } from '../../types/book'
 	import { PageParams } from '../../types/global'
 	import { ReviewItem } from '../../types/review'
@@ -156,7 +156,7 @@
 	 * @param id 书评ID
 	 */
 	const handleLikeReview = async (id : number) => {
-		await likeReviewAPI(id)
+		// await likeReviewAPI(id)
 		// 刷新数据
 		handlePageGetReviewList()
 	}
@@ -166,7 +166,7 @@
 	 * @param id 书评ID
 	 */
 	const handleUnlikeReview = async (id : number) => {
-		await unLikeReviewAPI(id)
+		// await unLikeReviewAPI(id)
 		// 刷新数据
 		handlePageGetReviewList()
 	}
